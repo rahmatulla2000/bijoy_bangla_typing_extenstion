@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Universal Bangla Keyboard</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <img src="../../icons/icon48.png" alt="Logo" class="brand-logo">
+        <div>
+          <h1 id="settingsTitle">Extension Settings</h1>
+          <p id="settingsSubtitle" class="subtitle">Configure typing modes, shortcuts, dictionary, privacy, and appearance</p>
+        </div>
+      </div>
+      <div id="privacyBadge" class="privacy-pill">100% Offline • Zero Telemetry • Local Processing Only</div>
+    </header>
+
+    <main class="grid">
+      <!-- General & Typing -->
+      <section class="card">
+        <h2 id="secGeneral">General &amp; Typing</h2>
+        <div class="field-row">
+          <label for="defaultModeSelect" id="defaultModeLabel">Default Typing Mode</label>
+          <select id="defaultModeSelect">
+            <option value="avro">Avro Phonetic</option>
+            <option value="bijoy">Bijoy Unicode</option>
+            <option value="english">English</option>
+          </select>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-title" id="showSuggestionsLabel">Show phonetic word suggestions</div>
+            <div class="toggle-desc" id="showSuggestionsDesc">Display a lightweight offline suggestion bar near the cursor while typing in Avro mode.</div>
+          </div>
+          <input type="checkbox" id="showSuggestionsToggle" class="chk">
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-title" id="autoCorrectLabel">Enable automatic corrections</div>
+            <div class="toggle-desc" id="autoCorrectDesc">Automatically apply common phonetic word corrections and custom dictionary entries.</div>
+          </div>
+          <input type="checkbox" id="autoCorrectToggle" class="chk">
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-title" id="floatingIndicatorLabel">Show floating typing-mode indicator</div>
+            <div class="toggle-desc" id="floatingIndicatorDesc">Display a subtle mode badge on websites when typing in editable fields.</div>
+          </div>
+          <input type="checkbox" id="floatingIndicatorToggle" class="chk">
+        </div>
+      </section>
+
+      <!-- Appearance & Language -->
+      <section class="card">
+        <h2 id="secAppearance">Appearance &amp; Language</h2>
+        <div class="field-row">
+          <label for="themeSelect" id="themeLabel">Theme</label>
+          <select id="themeSelect">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="uiLangSelect" id="uiLangLabel">Interface Language</label>
+          <select id="uiLangSelect">
+            <option value="en">English</option>
+            <option value="bn">বাংলা</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Keyboard Shortcuts -->
+      <section class="card">
+        <h2 id="secShortcuts">Keyboard Shortcuts</h2>
+        <p class="card-desc" id="shortcutsDesc">Click a shortcut field and press your desired key combination.</p>
+        <div class="shortcut-grid">
+          <div class="field-row">
+            <label for="scToggleBnEn" id="scBnEnLabel">Bangla / English</label>
+            <input type="text" id="scToggleBnEn" class="shortcut-input" data-action="toggleBanglaEnglish" readonly>
+          </div>
+          <div class="field-row">
+            <label for="scSwitchLayout" id="scLayoutLabel">Avro / Bijoy</label>
+            <input type="text" id="scSwitchLayout" class="shortcut-input" data-action="switchAvroBijoy" readonly>
+          </div>
+          <div class="field-row">
+            <label for="scToggleExt" id="scExtLabel">Enable / Disable</label>
+            <input type="text" id="scToggleExt" class="shortcut-input" data-action="toggleExtension" readonly>
+          </div>
+          <div class="field-row">
+            <label for="scToggleSug" id="scSugLabel">Word Suggestions</label>
+            <input type="text" id="scToggleSug" class="shortcut-input" data-action="toggleSuggestions" readonly>
+          </div>
+        </div>
+        <p id="shortcutStatus" class="status-msg" aria-live="polite"></p>
+      </section>
+
+      <!-- Website Controls -->
+      <section class="card">
+        <h2 id="secSiteRules">Website Controls</h2>
+        <p class="card-desc" id="siteRulesDesc">Disable or enable Bangla typing on specific domains.</p>
+        <div class="inline-form">
+          <input type="text" id="siteInput" placeholder="example.com">
+          <button type="button" id="blockSiteBtn" class="btn btn-primary">Block Site</button>
+        </div>
+        <ul id="siteRulesList" class="item-list"></ul>
+      </section>
+
+      <!-- Custom Dictionary -->
+      <section class="card">
+        <h2 id="secDictionary">Custom Dictionary</h2>
+        <p class="card-desc" id="dictionaryDesc">Add custom phonetic shortcuts or preferred Bangla spellings (stored locally).</p>
+        <div class="inline-form">
+          <input type="text" id="dictKeyInput" placeholder="Phonetic key (e.g. bdesh)">
+          <input type="text" id="dictValInput" placeholder="Bangla word (e.g. বাংলাদেশ)">
+          <button type="button" id="addDictBtn" class="btn btn-primary">Add Entry</button>
+        </div>
+        <ul id="dictList" class="item-list"></ul>
+      </section>
+
+      <!-- Backup & Reset -->
+      <section class="card">
+        <h2 id="secBackup">Backup &amp; Reset</h2>
+        <div class="btn-row">
+          <button type="button" id="exportBtn" class="btn">Export Settings (JSON)</button>
+          <button type="button" id="importBtn" class="btn">Import Settings (JSON)</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" hidden>
+          <button type="button" id="resetBtn" class="btn btn-danger">Reset to Defaults</button>
+        </div>
+      </section>
+
+      <!-- Keyboard Layout Reference -->
+      <section class="card card-wide">
+        <h2 id="secLayouts">Keyboard Layout Reference</h2>
+        <div class="layout-columns">
+          <div>
+            <h3>Avro Phonetic</h3>
+            <div id="avroRefGrid" class="ref-grid"></div>
+          </div>
+          <div>
+            <h3>Bijoy Unicode</h3>
+            <div id="bijoyRefGrid" class="ref-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/shortcuts.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

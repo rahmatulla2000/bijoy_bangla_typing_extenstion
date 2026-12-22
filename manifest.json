@@ -1,0 +1,87 @@
+{
+  "manifest_version": 3,
+  "name": "Universal Bangla Keyboard — Avro & Bijoy",
+  "short_name": "Bangla Keyboard",
+  "version": "1.0.0",
+  "description": "Offline Unicode Bangla typing extension with Avro Phonetic and Bijoy-compatible layouts for websites.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Universal Bangla Keyboard (Avro & Bijoy)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "commands": {
+    "toggle-bangla-english": {
+      "suggested_key": {
+        "default": "Alt+B",
+        "mac": "Command+Shift+B"
+      },
+      "description": "Switch between Bangla and English"
+    },
+    "switch-avro-bijoy": {
+      "suggested_key": {
+        "default": "Alt+M",
+        "mac": "Command+Shift+M"
+      },
+      "description": "Switch between Avro Phonetic and Bijoy"
+    },
+    "toggle-extension": {
+      "suggested_key": {
+        "default": "Alt+Shift+B",
+        "mac": "Command+Shift+E"
+      },
+      "description": "Enable or disable Bangla typing"
+    },
+    "toggle-suggestions": {
+      "suggested_key": {
+        "default": "Alt+S",
+        "mac": "Command+Shift+S"
+      },
+      "description": "Show or hide phonetic word suggestions"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/shared/constants.js",
+        "src/shared/shortcuts.js",
+        "src/shared/storage.js",
+        "src/engines/bangla-unicode.js",
+        "src/engines/dictionary.js",
+        "src/engines/avro-engine.js",
+        "src/engines/bijoy-engine.js",
+        "src/content/dom-adapter.js",
+        "src/content/overlay-ui.js",
+        "src/content/content-main.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

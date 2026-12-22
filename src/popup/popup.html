@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universal Bangla Keyboard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="header">
+      <div class="brand">
+        <img src="../../icons/icon48.png" alt="Logo" class="brand-logo">
+        <div class="brand-text">
+          <h1 id="appName" class="brand-title">Universal Bangla Keyboard</h1>
+          <p id="appSubtitle" class="brand-sub">Avro Phonetic &amp; Bijoy Unicode</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="langBtn" class="icon-btn" type="button" title="Toggle Language (EN / বাংলা)">বাং</button>
+        <button id="themeBtn" class="icon-btn" type="button" title="Theme">◐</button>
+        <button id="settingsBtn" class="icon-btn" type="button" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <section class="status-bar">
+      <div class="status-left">
+        <span id="statusDot" class="status-dot"></span>
+        <span id="statusLabel" class="status-text">Active</span>
+      </div>
+      <label class="switch" aria-label="Enable Bangla Typing">
+        <input type="checkbox" id="enableToggle">
+        <span class="slider"></span>
+      </label>
+    </section>
+
+    <section id="siteRow" class="site-row" hidden>
+      <span id="siteHostname" class="site-host"></span>
+      <button id="siteToggleBtn" class="site-btn" type="button"></button>
+    </section>
+
+    <section class="card">
+      <div class="section-label" id="typingModeLabel">Typing Mode</div>
+      <div class="mode-group" role="radiogroup" aria-label="Typing Mode">
+        <button type="button" class="mode-btn" data-mode="english" id="modeEnglish">English</button>
+        <button type="button" class="mode-btn" data-mode="avro" id="modeAvro">Avro Phonetic</button>
+        <button type="button" class="mode-btn" data-mode="bijoy" id="modeBijoy">Bijoy Unicode</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-label" id="previewTitleLabel">Interactive Typing Preview</div>
+      <textarea id="previewInput" class="preview-box" rows="2" placeholder="Type phonetic English here..."></textarea>
+    </section>
+
+    <section class="card">
+      <div class="layout-header">
+        <span class="section-label" id="layoutPreviewLabel">Keyboard Layout Preview</span>
+        <span id="layoutBadge" class="layout-pill">Avro</span>
+      </div>
+      <div id="layoutGrid" class="layout-grid"></div>
+    </section>
+
+    <section class="card shortcuts-card">
+      <div class="section-label" id="shortcutsTitleLabel">Shortcuts</div>
+      <div class="shortcut-list">
+        <div class="shortcut-row">
+          <span id="scBnEnLabel">Bangla / English</span>
+          <kbd id="scBnEnVal">Alt+B</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span id="scLayoutLabel">Avro / Bijoy</span>
+          <kbd id="scLayoutVal">Alt+M</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span id="scExtLabel">Enable / Disable</span>
+          <kbd id="scExtVal">Alt+Shift+B</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span id="scSugLabel">Word Suggestions</span>
+          <kbd id="scSugVal">Alt+S</kbd>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span id="privacyText">100% Offline • Local Processing</span>
+    </footer>
+  </div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/shortcuts.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../engines/bangla-unicode.js"></script>
+  <script src="../engines/dictionary.js"></script>
+  <script src="../engines/avro-engine.js"></script>
+  <script src="../engines/bijoy-engine.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
