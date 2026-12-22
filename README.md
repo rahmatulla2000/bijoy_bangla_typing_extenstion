@@ -18,13 +18,37 @@ A **100% offline, privacy-first** Google Chrome Extension (Manifest V3) that let
   - Zero network requests, zero telemetry/analytics, zero external dependencies.
   - Automatically disabled in `password`, `number`, `tel`, `email`, `otp`/`pin`/`cvv`, and `readonly`/`disabled` fields.
 
-## Installation (Free — Load Unpacked in Chrome)
+## How to Download & Install (Simple Step-by-Step Guide)
 
-1. Download or clone this repository.
-2. Open `chrome://extensions/` in Google Chrome.
-3. Enable **Developer mode** (top-right toggle).
-4. Click **Load unpacked** and select the project folder.
-5. Pin **Universal Bangla Keyboard** to your Chrome toolbar.
+You do **not** need any coding knowledge or Chrome Web Store account. Follow these easy steps:
+
+### Step 1: Download from GitHub
+1. Open the repository page: https://github.com/rahmatulla2000/bijoy_bangla_typing_extenstion
+2. Click the green **`<> Code`** button near the top-right.
+3. Click **`Download ZIP`**.
+
+### Step 2: Extract the ZIP File
+1. Go to your **Downloads** folder and find `bijoy_bangla_typing_extenstion-main.zip`.
+2. Right-click the ZIP file and select **`Extract All...`** (or **Extract Here**).
+3. You will get a folder named `bijoy_bangla_typing_extenstion-main` (make sure the folder you select in the next step contains `manifest.json`).
+
+### Step 3: Install in Google Chrome
+1. Open **Google Chrome** and type `chrome://extensions/` in the address bar, then press **Enter**.
+2. Turn **ON** the **`Developer mode`** switch in the top-right corner.
+3. Click the **`Load unpacked`** button in the top-left corner.
+4. Select the extracted **`bijoy_bangla_typing_extenstion-main`** folder and click **`Select Folder`**.
+5. Click the **Extensions (puzzle piece)** icon in Chrome's top-right toolbar and **Pin** **Universal Bangla Keyboard**.
+
+---
+
+## সহজে ডাউনলোড ও ইনস্টল করার নিয়ম (বাংলা গাইড)
+
+১. উপরের সবুজ **`<> Code`** বাটনে ক্লিক করে **`Download ZIP`** এ ক্লিক করুন।
+২. ডাউনলোড হওয়া `.zip` ফাইলটির উপর রাইট-ক্লিক করে **`Extract All...`** দিয়ে আনজিপ করুন।
+৩. Google Chrome খুলে অ্যাড্রেস বারে লিখুন: `chrome://extensions/` এবং **Enter** চাপুন।
+৪. পেজটির উপরে ডান কোণায় **`Developer mode`** সুইচটি **ON** করুন।
+৫. বাম দিকে **`Load unpacked`** বাটনে ক্লিক করে আনজিপ করা ফোল্ডারটি (`bijoy_bangla_typing_extenstion-main`) সিলেক্ট করুন।
+৬. ব্রাউজারের উপরে ডান কোণায় পাজল আইকন থেকে **Universal Bangla Keyboard** পিন করে ব্যবহার শুরু করুন!
 
 ## Default Keyboard Shortcuts
 
